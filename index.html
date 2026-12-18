@@ -93,6 +93,23 @@
   .gf-key svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .45s var(--gf-spring); }
   .gf-root:hover .gf-key svg { transform:translate(2px,-2px); }
 
+  /* nota a mano accanto alla Versione B */
+  .pick-wrap { position:relative; flex:none; display:flex; }
+  .scribble { position:absolute; z-index:20; pointer-events:none; display:flex; color:#141416; font-family:"Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive; font-weight:700; font-size:23px; line-height:1.12; opacity:0; transition:opacity .6s ease 1.5s; }
+  .pick-wrap:has([data-entered]) .scribble { opacity:1; }
+  .scribble svg { flex:none; width:112px; height:66px; overflow:visible; fill:none; stroke:#f7b500; stroke-width:5.5; stroke-linecap:round; stroke-linejoin:round; }
+  .scribble path { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1) 1.7s; }
+  .scribble path + path { transition-duration:.25s; transition-delay:2.35s; }
+  .pick-wrap:has([data-entered]) .scribble path { stroke-dashoffset:0; }
+  .scribble span { display:block; transform:rotate(-5deg); white-space:nowrap; }
+  .scribble mark { background:linear-gradient(transparent 58%, #ffd84a 58%, #ffd84a 92%, transparent 92%); color:inherit; padding:0 3px; }
+  .pick-wrap.side .scribble { left:100%; top:42%; margin-left:6px; flex-direction:column; gap:2px; }
+  .pick-wrap.side .scribble span { margin-left:34px; }
+  .shelf:has(.pick-wrap.below) { padding-bottom:78px; }
+  .pick-wrap.below .scribble { top:100%; right:14px; margin-top:6px; align-items:flex-start; gap:4px; }
+  .pick-wrap.below .scribble svg { order:2; width:76px; height:45px; transform:rotate(90deg) translate(6px,-4px); }
+  .pick-wrap.below .scribble span { margin-top:26px; }
+
   /* ingresso */
   .gf-root:not([data-entered]) .gf-back, .gf-root:not([data-entered]) .gf-back-rim { translate:0 22px; opacity:0; }
   .gf-root:not([data-entered]) .gf-sheet { translate:0 -120px; opacity:0; }
@@ -104,7 +121,7 @@
   .gf-root[data-entered] .gf-front { transition-delay:0s, .42s, .42s; }
 
   @media (prefers-reduced-motion:reduce) {
-    .gf-root *, .gf-root *::before, .gf-root *::after { transition-duration:0s !important; transition-delay:0s !important; animation:none !important; }
+    .gf-root *, .gf-root *::before, .gf-root *::after, .scribble, .scribble path { transition-duration:0s !important; transition-delay:0s !important; animation:none !important; }
     .gf-tilt { transform:none; }
   }
 </style>
@@ -253,7 +270,7 @@
     title.textContent = o.label; meta.textContent = o.meta; label.appendChild(title); label.appendChild(meta); front.appendChild(label);
     tilt.appendChild(front); tilt.appendChild(files);
 
-    var link = el('a', 'gf-link'); link.href = o.href; link.setAttribute('aria-label', 'Apri ' + o.label + (o.star ? ', preferita' : '') + ': ' + o.desc); tilt.appendChild(link);
+    var link = el('a', 'gf-link'); link.href = o.href; link.setAttribute('aria-label', 'Apri ' + o.label + (o.star ? ', preferita' : '') + ': ' + o.desc + (o.label === 'Versione B' ? '. Ha anche un configuratore 3D' : '')); tilt.appendChild(link);
     tilt.appendChild(el('span', 'gf-key gf-key--' + (o.star ? 'dark' : 'light'), '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg>'));
 
     root._size = function (width) { var k = width / W; root.style.width = width + 'px'; root.style.height = (H + HEADROOM) * k + 'px'; stage.style.transform = 'translateY(' + HEADROOM * k + 'px) scale(' + k + ')'; };
@@ -269,8 +286,8 @@
   }
 
   var picks = [
-    { label: 'Versione B', meta: '★ Preferita', star: 1, desc: 'Forni industriali su misura', href: 'versione-b.html', art: 'aurora', seed: 3, delay: 0, files: [{ name: 'Configuratore 3D', meta: 'incluso', art: 'glacier' }, { name: 'Forni industriali su misura', meta: 'home' }] },
-    { label: 'Versione D', meta: '★ Preferita', star: 1, desc: 'Forni industriali dal 1960', href: 'versione-d.html', art: 'ember', seed: 11, delay: 140, files: [{ name: 'Moodboard', meta: 'stile', art: 'dusk' }, { name: 'Forni industriali dal 1960', meta: 'home' }] }
+    { label: 'Versione D', meta: '★ Preferita', star: 1, desc: 'Forni industriali dal 1960', href: 'versione-d.html', art: 'ember', seed: 11, delay: 0, files: [{ name: 'Moodboard', meta: 'stile', art: 'dusk' }, { name: 'Forni industriali dal 1960', meta: 'home' }] },
+    { label: 'Versione B', meta: '★ Preferita', star: 1, desc: 'Forni industriali su misura', href: 'versione-b.html', art: 'aurora', seed: 3, delay: 140, files: [{ name: 'Configuratore 3D', meta: 'incluso', art: 'glacier' }, { name: 'Forni industriali su misura', meta: 'home' }] }
   ];
   var others = [
     { label: 'Versione A', meta: 'Proposta', desc: 'Industrial ovens since 1960', href: 'versione-a.html', place: 'top-left', delay: 0, files: [{ name: 'Moodboard', meta: 'stile', art: 'glacier' }, { name: 'Industrial ovens since 1960', meta: 'home' }] },
@@ -278,12 +295,16 @@
     { label: 'Versione E', meta: 'Proposta', desc: 'Forni industriali (poster)', href: 'versione-e.html', place: 'top-left', delay: 240, files: [{ name: 'Moodboard', meta: 'stile', art: 'verdant' }, { name: 'Forni industriali (poster)', meta: 'home' }] }
   ];
   var big = picks.map(folder), small = others.map(folder);
-  big.forEach(function (f) { document.getElementById('picks').appendChild(f); });
+  var wrap = el('div', 'pick-wrap side');
+  var note = el('div', 'scribble', '<svg viewBox="0 0 112 66" aria-hidden="true"><path pathLength="1" d="M106 60C97 33 68 10 39 13C27 14 17 20 9 29"/><path pathLength="1" d="M30 14L8 30L33 40"/></svg><span>ha anche un<br><mark>configuratore 3D!</mark></span>');
+  big.forEach(function (f, i) { if (picks[i].label === 'Versione B') { wrap.appendChild(f); wrap.appendChild(note); document.getElementById('picks').appendChild(wrap); } else document.getElementById('picks').appendChild(f); });
   small.forEach(function (f) { document.getElementById('others').appendChild(f); });
   function size() {
     var room = document.querySelector('.board').clientWidth - (window.innerWidth <= 720 ? 40 : 64);
-    var b = Math.max(240, Math.min(420, room, (room - 56) / 2 > 300 ? (room - 56) / 2 : room));
+    var b = Math.max(240, Math.min(400, room, (room - 56) / 2 > 300 ? (room - 56) / 2 : room));
     var s = Math.max(240, Math.min(320, room, (room - 112) / 3 > 250 ? (room - 112) / 3 : (room - 56) / 2 > 250 ? (room - 56) / 2 : room));
+    var sb = (room - 56 - 232) / 2, side = sb >= 320; if (side) b = Math.min(400, sb);
+    wrap.className = 'pick-wrap ' + (side ? 'side' : 'below');
     big.forEach(function (f) { f._size(Math.floor(b)); }); small.forEach(function (f) { f._size(Math.floor(s)); });
   }
   size(); window.addEventListener('resize', size);
