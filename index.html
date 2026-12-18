@@ -7,104 +7,89 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>CTM srl · Proposte di restyling</title>
 <style>
-  :root { --bg:#fff; --ink:#111214; --muted:#6b7076; --line:#e7e7e4; --soft:#f6f6f4; --accent:#c2410c; --accent-soft:#fdf1ea; }
+  :root { --bg:#fff; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; --soft:#f5f5f7; --blue:#0071e3; --blue-h:#0077ed; --link:#0066cc; --tag:#bf4800; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; padding:48px 24px 64px; -webkit-font-smoothing:antialiased; }
-  main { max-width:960px; margin:0 auto; }
+  body { font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased; }
   a { color:inherit; text-decoration:none; }
-  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+  :focus-visible { outline:3px solid rgba(0,113,227,.55); outline-offset:3px; border-radius:10px; }
 
-  .top { display:flex; justify-content:space-between; align-items:center; font-size:14px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:56px; }
-  .brand { display:flex; align-items:center; gap:8px; color:var(--ink); font-weight:600; }
-  .brand img { width:18px; height:18px; }
-  h1 { font-size:clamp(32px,5vw,50px); line-height:1.05; letter-spacing:-.025em; font-weight:650; text-wrap:balance; }
-  .lead { color:var(--muted); font-size:17px; max-width:560px; line-height:1.55; margin-top:16px; }
+  .bar { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.8); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.08); }
+  .bar div { max-width:980px; margin:0 auto; height:48px; padding:0 22px; display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--muted); }
+  .bar strong { color:var(--ink); font-weight:600; font-size:14px; letter-spacing:-.01em; }
 
-  .sec { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:56px 0 16px; }
-  .sec h2 { font-size:15px; font-weight:600; letter-spacing:-.005em; }
-  .sec span { font-size:13px; color:var(--muted); }
+  main { max-width:980px; margin:0 auto; padding:0 22px 72px; }
+  .hero { text-align:center; padding:80px 0 56px; }
+  h1 { font-size:clamp(36px,6vw,56px); line-height:1.07; letter-spacing:-.025em; font-weight:600; text-wrap:balance; }
+  .lead { color:var(--muted); font-size:clamp(17px,2.2vw,21px); line-height:1.38; letter-spacing:.005em; max-width:600px; margin:16px auto 0; text-wrap:pretty; }
 
   /* preferite */
-  .picks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-  .pick { position:relative; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:14px; background:#fff; overflow:hidden; transition:border-color .2s, box-shadow .2s, transform .2s cubic-bezier(.16,1,.3,1); }
-  .pick:hover { border-color:var(--accent); box-shadow:0 10px 30px -14px rgba(194,65,12,.35); transform:translateY(-2px); }
-  .pick-art { position:relative; display:flex; align-items:flex-end; height:150px; padding:20px 24px; background:var(--accent-soft); }
-  .pick-art .letter { font-size:104px; font-weight:700; line-height:.8; letter-spacing:-.05em; color:var(--accent); }
-  .badge { position:absolute; top:16px; right:16px; display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 11px 0 9px; border-radius:999px; background:var(--accent); color:#fff; font-size:12.5px; font-weight:600; }
-  .badge svg { width:13px; height:13px; fill:currentColor; }
-  .pick-body { display:flex; flex-direction:column; gap:6px; padding:22px 24px 24px; flex:1; }
-  .pick-body h3 { font-size:20px; font-weight:650; letter-spacing:-.015em; }
-  .pick-body p { color:var(--muted); font-size:14.5px; line-height:1.5; }
-  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:18px; }
-  .btn { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 18px; border-radius:999px; background:var(--ink); color:#fff; font-size:14px; font-weight:600; transition:background .2s; }
-  .pick:hover .btn { background:var(--accent); }
+  .picks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+  .pick { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; background:var(--soft); border-radius:28px; padding:44px 28px 40px; overflow:hidden; transition:transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s cubic-bezier(.16,1,.3,1); }
+  .pick:hover { transform:scale(1.012); box-shadow:0 18px 40px -20px rgba(0,0,0,.22); }
+  .tag { color:var(--tag); font-size:12px; font-weight:600; letter-spacing:.01em; }
+  .pick h2 { font-size:32px; line-height:1.1; font-weight:600; letter-spacing:-.02em; margin-top:6px; }
+  .pick p { color:var(--muted); font-size:17px; line-height:1.4; margin-top:8px; }
+  .btn { display:inline-flex; align-items:center; height:44px; padding:0 22px; margin-top:22px; border-radius:980px; background:var(--blue); color:#fff; font-size:17px; transition:background .2s; }
+  .pick:hover .btn { background:var(--blue-h); }
   .btn::after { content:""; position:absolute; inset:0; }            /* tutta la scheda apre la versione */
-  .btn-line { position:relative; z-index:1; display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 16px; border-radius:999px; border:1px solid var(--line); font-size:14px; font-weight:600; transition:border-color .2s, color .2s; }
-  .btn-line:hover { border-color:var(--accent); color:var(--accent); }
+  .glyph { margin-top:30px; font-size:clamp(150px,22vw,210px); font-weight:700; line-height:.74; letter-spacing:-.05em; color:var(--ink); margin-bottom:-52px; user-select:none; }
 
   /* altre proposte */
-  .list { border:1px solid var(--line); border-radius:14px; overflow:hidden; }
-  .row { display:grid; grid-template-columns:56px 1fr auto; align-items:center; gap:16px; padding:16px 20px; transition:background .15s; }
-  .row + .row { border-top:1px solid var(--line); }
-  .row:hover { background:var(--soft); }
-  .row .letter { display:grid; place-items:center; width:44px; height:44px; border-radius:10px; background:var(--soft); font-size:20px; font-weight:700; letter-spacing:-.02em; transition:background .15s; }
-  .row:hover .letter { background:#fff; }
-  .row b { display:block; font-size:15.5px; font-weight:600; }
-  .row small { display:block; color:var(--muted); font-size:13.5px; margin-top:2px; }
-  .row .go { color:var(--muted); font-size:14px; font-weight:600; white-space:nowrap; transition:color .15s, transform .2s; }
-  .row:hover .go { color:var(--accent); transform:translateX(2px); }
+  .sec { font-size:24px; font-weight:600; letter-spacing:-.015em; margin:64px 0 18px; }
+  .list { background:var(--soft); border-radius:20px; overflow:hidden; }
+  .row { display:grid; grid-template-columns:44px 1fr auto; align-items:center; gap:16px; padding:18px 24px; transition:background .2s; }
+  .row + .row { box-shadow:inset 0 1px 0 var(--line); }
+  .row:hover { background:#ededf0; }
+  .row .letter { display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:#fff; font-size:20px; font-weight:600; }
+  .row b { display:block; font-size:17px; font-weight:600; letter-spacing:-.01em; }
+  .row small { display:block; color:var(--muted); font-size:14px; margin-top:2px; }
+  .row .go { color:var(--link); font-size:17px; white-space:nowrap; }
+  .row:hover .go { text-decoration:underline; }
 
-  footer { margin-top:56px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:20px; }
+  footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
 
-  @media (max-width:720px) {
-    body { padding:28px 18px 48px; }
-    .top { margin-bottom:36px; }
-    .picks { grid-template-columns:1fr; }
-    .sec { margin-top:40px; }
-    .pick-art { height:120px; }
-    .pick-art .letter { font-size:84px; }
+  @media (max-width:734px) {
+    .hero { padding:52px 0 36px; }
+    .picks { grid-template-columns:1fr; gap:14px; }
+    .pick { border-radius:22px; padding:36px 22px 32px; }
+    .pick h2 { font-size:28px; }
+    .glyph { margin-bottom:-44px; }
+    .sec { font-size:21px; margin-top:48px; }
+    .row { padding:16px 18px; }
   }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+<header class="bar"><div><strong>CTM srl</strong><span>Restyling ctmsrl.it</span></div></header>
 <main>
-  <header class="top"><span class="brand"><img src="favicon.svg" alt="">CTM srl</span><span>Restyling ctmsrl.it</span></header>
-  <h1>Proposte di restyling del sito web</h1>
-  <p class="lead">Cinque direzioni di stile per il nuovo ctmsrl.it. Le due preferite sono in evidenza: parti da lì, poi confrontale con le altre.</p>
+  <section class="hero">
+    <h1>Proposte di restyling del sito web.</h1>
+    <p class="lead">Cinque direzioni di stile per il nuovo ctmsrl.it. Le due preferite sono in evidenza.</p>
+  </section>
 
-  <div class="sec"><h2>Le preferite</h2><span>2 di 5</span></div>
   <div class="picks">
     <article class="pick">
-      <div class="pick-art"><div class="letter" aria-hidden="true">B</div>
-        <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>Preferita</span></div>
-      <div class="pick-body">
-        <h3>Versione B</h3>
-        <p>Forni industriali su misura. Include il configuratore 3D dei forni.</p>
-        <div class="actions">
-          <a class="btn" href="versione-b.html">Apri la versione B →</a>
-          <a class="btn-line" href="configuratore.html">Configuratore 3D</a>
-        </div>
-      </div>
+      <span class="tag">Preferita</span>
+      <h2>Versione B</h2>
+      <p>Forni industriali su misura.</p>
+      <a class="btn" href="versione-b.html">Apri</a>
+      <div class="glyph" aria-hidden="true">B</div>
     </article>
     <article class="pick">
-      <div class="pick-art"><div class="letter" aria-hidden="true">D</div>
-        <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>Preferita</span></div>
-      <div class="pick-body">
-        <h3>Versione D</h3>
-        <p>Forni industriali dal 1960.</p>
-        <div class="actions">
-          <a class="btn" href="versione-d.html">Apri la versione D →</a>
-        </div>
-      </div>
+      <span class="tag">Preferita</span>
+      <h2>Versione D</h2>
+      <p>Forni industriali dal 1960.</p>
+      <a class="btn" href="versione-d.html">Apri</a>
+      <div class="glyph" aria-hidden="true">D</div>
     </article>
   </div>
 
-  <div class="sec"><h2>Altre proposte</h2><span>3 di 5</span></div>
+  <h2 class="sec">Altre proposte</h2>
   <div class="list">
-    <a class="row" href="versione-a.html"><span class="letter" aria-hidden="true">A</span><span><b>Versione A</b><small>Industrial ovens since 1960</small></span><span class="go">Apri →</span></a>
-    <a class="row" href="versione-c.html"><span class="letter" aria-hidden="true">C</span><span><b>Versione C</b><small>Home page</small></span><span class="go">Apri →</span></a>
-    <a class="row" href="versione-e.html"><span class="letter" aria-hidden="true">E</span><span><b>Versione E</b><small>Forni industriali (poster)</small></span><span class="go">Apri →</span></a>
+    <a class="row" href="versione-a.html"><span class="letter" aria-hidden="true">A</span><span><b>Versione A</b><small>Industrial ovens since 1960</small></span><span class="go">Apri ›</span></a>
+    <a class="row" href="versione-c.html"><span class="letter" aria-hidden="true">C</span><span><b>Versione C</b><small>Home page</small></span><span class="go">Apri ›</span></a>
+    <a class="row" href="versione-e.html"><span class="letter" aria-hidden="true">E</span><span><b>Versione E</b><small>Forni industriali (poster)</small></span><span class="go">Apri ›</span></a>
   </div>
 
   <footer>Bozze di lavoro, non pubblicate.</footer>
