@@ -98,8 +98,9 @@
   .scribble { position:absolute; z-index:20; pointer-events:none; display:flex; color:#141416; font-family:"Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive; font-weight:700; font-size:23px; line-height:1.12; opacity:0; transition:opacity .6s ease 1.5s; }
   .pick-wrap:has([data-entered]) .scribble { opacity:1; }
   .scribble svg { flex:none; width:112px; height:66px; overflow:visible; fill:none; stroke:#f7b500; stroke-width:5.5; stroke-linecap:round; stroke-linejoin:round; }
-  .scribble path { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1) 1.7s; }
-  .scribble path + path { transition-duration:.25s; transition-delay:2.35s; }
+  .scribble path { stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1) 1.7s; }
+  .scribble path + path { transition-duration:.22s; transition-delay:2.35s; }
+  .scribble path + path + path { transition-delay:2.5s; }
   .pick-wrap:has([data-entered]) .scribble path { stroke-dashoffset:0; }
   .scribble span { display:block; transform:rotate(-5deg); white-space:nowrap; }
   .scribble mark { background:linear-gradient(transparent 58%, #ffd84a 58%, #ffd84a 92%, transparent 92%); color:inherit; padding:0 3px; }
@@ -296,7 +297,7 @@
   ];
   var big = picks.map(folder), small = others.map(folder);
   var wrap = el('div', 'pick-wrap side');
-  var note = el('div', 'scribble', '<svg viewBox="0 0 112 66" aria-hidden="true"><path pathLength="1" d="M106 60C97 33 68 10 39 13C27 14 17 20 9 29"/><path pathLength="1" d="M30 14L8 30L33 40"/></svg><span>ha anche un<br><mark>configuratore 3D!</mark></span>');
+  var note = el('div', 'scribble', '<svg viewBox="0 0 112 66" aria-hidden="true"><path pathLength="100" d="M107 60C101 34 74 9 42 12C28 13 17 20 9 30"/><path pathLength="100" d="M9 30C10 22 11 15 14 7"/><path pathLength="100" d="M9 30C17 27 24 25 32 25"/></svg><span>ha anche un<br><mark>configuratore 3D!</mark></span>');
   big.forEach(function (f, i) { if (picks[i].label === 'Versione B') { wrap.appendChild(f); wrap.appendChild(note); document.getElementById('picks').appendChild(wrap); } else document.getElementById('picks').appendChild(f); });
   small.forEach(function (f) { document.getElementById('others').appendChild(f); });
   function size() {
